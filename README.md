@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Travel Booking Management System
 
 ## Run
@@ -17,3 +18,7 @@ Open http://localhost:8000. Logs: `docker compose logs -f`
 ## Limits
 Payments are simulated. Hotel and transport use fixed internal prices, not live APIs.
 Phone numbers are collected but only email is verified. Use one replica while on SQLite.
+=======
+# travel-booking
+develop an application Travel Booking Management System it includes features like Travel packages across India and world with native places images. Hotel and transport bookings. Customer registration. Itinerary generation. Payment tracking. Booking management.
+>>>>>>> 3bbc9425fe073cb59ac40f7d02baa7f4c0b1f80f
