@@ -1,0 +1,5 @@
+<input type="hidden" name="csrf" value="{{session.csrf}}">
+<label>Travel date <input type="date" name="date" min="{{tomorrow}}" value="{{b.travel_date if b}}" required></label>
+<label>Travellers <input type="number" name="people" min="1" max="10" value="{{b.people if b else 2}}" required></label>
+<label>Hotel <select name="hotel">{% for h,c in hotels.items() %}<option value="{{h}}" {{'selected' if b and b.hotel==h}}>{{h}}, ₹{{c}} per room per night</option>{% endfor %}</select></label>
+<label>Transport <select name="transport">{% for t,c in transport.items() %}<option value="{{t}}" {{'selected' if b and b.transport==t}}>{{t}}, ₹{{c}} per person</option>{% endfor %}</select></label>

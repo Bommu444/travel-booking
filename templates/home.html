@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Trips across India and the world</h1>
+<form><input name="q" value="{{q}}" placeholder="Search a place"><select name="cat"><option value="">All trips</option>
+{% for c in ["India","World","Domestic","International","Adventure","Honeymoon","Family"] %}<option {{'selected' if c==cat}}>{{c}}</option>{% endfor %}</select><button>Search</button></form>
+<div class="grid">{% for i,p in items %}<a class="card" href="/package/{{i}}"><img data-wiki="{{p[1]}}" alt="{{p[1]}}">
+<h2>{{p[0]}}</h2><p>{{p[3]}}, {{p[4]}} nights. From ₹{{"{:,}".format(p[5])}} per person</p></a>{% else %}<p>No trips match. Try another place or choose All trips.</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+{% set t %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endset %}
+{% if session.pending %}<h2>Enter your code</h2><form method="post">{{t}}<input name="otp" inputmode="numeric" required><button name="action" value="verify">Verify</button></form>{% endif %}
+<h2>Log in</h2><form method="post" class="stack">{{t}}<input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="Password" required><button name="action" value="login">Log in</button></form>
+<h2>Register</h2><form method="post" class="stack">{{t}}<input name="name" placeholder="Full name" required><input type="email" name="email" placeholder="Email" required><input type="tel" name="phone" placeholder="Phone" pattern="[0-9+ ]{10,15}" required>
+<select name="preference"><option>Family trips</option><option>Adventure</option><option>Honeymoon</option></select><input type="password" name="password" placeholder="Password (8+ characters)" required><button name="action" value="register">Send code</button></form>
+{% endblock %}

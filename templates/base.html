@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yatra Desk</title><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<nav><a class="brand" href="/">Yatra Desk</a>
+{% if session.uid %}<a href="/bookings">My bookings</a>{% if session.admin %}<a href="/admin">Finance</a>{% endif %}
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Log out</button></form>
+{% else %}<a href="/account">Log in or register</a>{% endif %}</nav>
+<main>{% for m in get_flashed_messages() %}<p class="msg">{{m}}</p>{% endfor %}{% block body %}{% endblock %}</main>
+<script src="/static/photos.js"></script></body></html>

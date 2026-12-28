@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+{% set due = b.total - paid if b.status=='Booked' else 0 %}
+<h1>{{p[0]}}, booking #{{b.id}}</h1>
+<p>{{b.status}}. {{b.travel_date}}, {{b.people}} travellers, {{b.hotel}} hotel, {{b.transport}}</p>
+<p>Total ₹{{b.total}}. Paid ₹{{paid}}. Due ₹{{due}}.</p>
+<p><a href="/booking/{{b.id}}/pdf">Download itinerary and invoice</a></p>
+<form method="post" action="/booking/{{b.id}}/email"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Email itinerary</button></form>
+<ul>{% for x in pays %}<li>{{x.at}}: ₹{{x.amount}} ({{x.method}})</li>{% endfor %}</ul>
+{% if b.status=='Booked' %}
+{% if due>0 %}<h2>Pay in full or in parts</h2><p>Demo payment, no real money moves.</p><form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<input type="number" name="amount" min="1" max="{{due}}" value="{{due}}"><select name="method"><option>UPI</option><option>Card</option><option>Net banking</option></select><button name="action" value="pay">Pay</button></form>{% endif %}
+<h2>Change booking</h2><form method="post" class="stack">{% include "_trip.html" %}<button name="action" value="modify">Save changes</button></form>
+<h2>Cancel booking</h2><p>Refund is 90% of the amount paid if 7 or more days remain, otherwise 50%.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}"><label><input type="checkbox" required> I want to cancel</label><button name="action" value="cancel">Cancel booking</button></form>
+{% endif %}{% endblock %}

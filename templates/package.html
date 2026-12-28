@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<img class="hero" data-wiki="{{p[1]}}" alt="{{p[1]}}"><h1>{{p[0]}}</h1>
+<p>{{p[4]}} nights, ₹{{"{:,}".format(p[5])}} per person before hotel and transport</p>
+<h2>Itinerary</h2><ol>{% for d in p[6] %}<li>{{d}}</li>{% endfor %}</ol>
+<p><b>Included:</b> {{inc}}</p><p><b>Not included:</b> {{exc}}</p>
+<h2>Book this trip</h2><form method="post" class="stack">{% include "_trip.html" %}<button>Book trip</button></form>
+{% endblock %}

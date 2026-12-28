@@ -1,0 +1,12 @@
+name: ci
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t travel-booking .
+      - run: |
+          docker run -d -p 8000:8000 --name web travel-booking
+          sleep 5
+          curl --fail http://localhost:8000/health

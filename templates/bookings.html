@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>My bookings</h1>
+<ul>{% for b in rows %}<li><a href="/booking/{{b.id}}">{{packages[b.package_id][0]}}</a>, {{b.travel_date}}, {{b.status}}</li>{% else %}<li>No bookings yet. <a href="/">Choose a trip</a>.</li>{% endfor %}</ul>{% endblock %}
